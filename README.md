@@ -67,13 +67,36 @@ The robot works among pedestrians, including travel between buildings, so it mus
 The dog will continue getting security updates from unitree and regular cleaning after excursions will keep the robot working well. The tech stack is (mostly) open source. Since the remote server will be ran on the campus servers, it will require no upkeep from users. Information about the campus can be updated with a web crawler looking at the school website.
 
 ## 3. Design Decisions
-//TODO: What alternatives did you consider?
-What criteria drove your decision?
-What are the trade-offs involved?
-What assumptions influenced your choice?
-How might this decision impact future maintenance or extensions?
-For hardware: How do component selections impact cost, availability, and reliability?
-For software: How do framework/library choices affect maintainability and performance?
+Decision 1: Unitree Go2 Pro as the robot platform
+Consideration	Evaluation
+Alternatives	Custom quadruped, wheeled platform, Unitree Go2 Pro
+Selection criteria	Availability, development time, existing software support
+Decision	Unitree Go2 Pro
+Rationale	Provides an existing locomotion platform and sensing capabilities, reducing the need to develop low-level robotics systems
+Trade-offs	Reliance on proprietary interfaces and limitations of the provided movement API
+
+Decision 2: Local language model using Ollama
+Consideration	Evaluation
+Alternatives	Cloud-hosted LLM, local LLM, rule-based conversation
+Selection criteria	Privacy, internet dependency, cost, performance
+Decision	Ollama running Llama 3.2 3B
+Rationale	Enables locally hosted conversational AI without depending on external LLM services
+Trade-offs	Requires sufficient computational resources and may have lower response quality than larger models
+
+Decision 3: ROS 2 for robot communication
+Consideration	Evaluation
+Alternatives	Custom communication system, direct SDK integration, ROS 2
+Selection criteria	Modularity, compatibility, development support
+Decision	ROS 2
+Rationale	Provides standardized communication between sensors, localization, and navigation
+Trade-offs	Introduces additional configuration and integration complexity
+
+Decision 4: Utilizing Waypoints instead of Side Follow System
+Consideration	Evaluation
+Selection criteria	Modularity, compatibility, Availability
+Decision	Waypoints
+Rationale	Allows far greater control over movement and intentional navigation
+Trade-offs	Requires personal development and time investment
 
 ## 4. Component Design
 ### 4.1 Robot platform and motion interface
@@ -113,12 +136,32 @@ Speech, language and voice processing run on the central command host; audio and
 Visitor memory requires explicit consent. Hostile or off-topic input is limited by restricting the topic range.
 Retention periods and deletion of visitor memory are \\TODO.
 
-## 6. Behavioral Aspects
-### 6.1 Key workflows
+Data                       type                	  Source                	        Destination	Purpose
+Audio          	      Robot microphone	          Conversation                    pipeline	Speech recognition
+Text	                 Whisper	                  Intent classification / LLM     Understanding visitor requests
+Campus               information	                Campus database	RAG / LLM    	  Grounded responses
+Sensor data  	      Robot lidar and camera	      ROS 2 / SLAM	                  Localization and mapping
+Navigation data      	SLAM / GPS        	        Navigation subsystem	          Waypoint planning
+Movement commands    	Navigation subsystem	      Sport Client	                  Robot movement
+
+## 6. Technical Implementation
+Subsystem	                  Technology	          Implementation
+Robot hardware	            Unitree Go2 Pro	      Physical robot platform
+Motion control	            Unitree Sport Client	High-level locomotion commands
+Robot communication	        ROS 2	                Sensor and subsystem communication
+Mapping                    	SLAM	                Localization and map generation
+Visualization	              RViz 2	              Map inspection and testing
+Speech recognition	        Whisper	              Audio-to-text
+Language model	            Ollama / Llama 3.2 3B	Conversational processing
+Speech synthesis	          Kokoro	              Text-to-audio
+Pipeline management	        Pipecat	              Conversation pipeline orchestration
+
+## 7. Behavioral Aspects
+### 7.1 Key workflows
 Conversation AI state machine. The system loads essential data, then waits for input. Spoken input is transcribed and classified: general discussion goes to the language model, tour commands go to route adjustment. After each response, personalized data is logged and prior context reloaded.
 The table below lists the same transitions.
 
-### 6.2 Errors and edge cases
+### 7.2 Errors and edge cases
 • Failure: report, identify severity, power off if potentially dangerous, attempt automatic correction, then wait for outside help.
 
 • Collision or any severe failure: immediate stop through the manual override.
@@ -133,7 +176,7 @@ The table below lists the same transitions.
 
 • Weak connectivity: a Wi-Fi extension is being considered.
 
-## 7. Verification and Validation
+## 8. Verification and Validation
 Conversation:
 Survey with 1–10 ratings for accuracy and knowledge, conversational quality, and personality and tone; random on-campus sampling
 Satisfactory discourse, strong knowledge base, response quality (pass thresholds \\TODO)
@@ -153,7 +196,7 @@ Final validation:
 Full visitor interaction and tours to 5–10 predefined destinations
 Complete robot by late March
 
-## 8. Risks and Mitigations
+## 9. Risks and Mitigations
 The use of AI models brings with it many risks, here is a list of some that are notable: 
 
 • Hallucinations:
@@ -183,18 +226,17 @@ Staged failure response, manual override, obstacle avoidance
 • Safety functions unverified:
 Bench checks starting early, integrated validation in March
 
-## 9. Ideation and Research
-//TODO: what you have found and why you are/aren't using it.
-Unitree has an Intelligent Side Follow system, though we will not be using it as it only allows for the robot to follow and not lead. 
+## 10. Ideation and Research
+Unitree has an Intelligent Side Follow system, though we will not be using it as it only allows for the robot to follow and not lead. We researched various different ways that we could implement the autonomy with some of the options being outside autonomous programs, custom built AI to handle everything but decided those were outside of our scope or had other issues. When we were doing research a large part was identifying requirements and what the dog actually had to do. We initially went into this intending for the dog to be able to operate tours entirely on its own and then we switched to having it act more as support for human tour guides. We also attached numbers such as being able to naivgate to minimum 5 different locations on campus. 
 
-## 10. Design History and Artifacts
+## 11. Design History and Artifacts
 Changes from the PDR to the CDR: moved away from the intelligent side-follow system; defined the navigation and control algorithm more precisely; communicated with the robot and ran preliminary tests; completed a successful conversational AI proof of concept.
 
-Plan going forward: CDR in November 2026; Local AI ready by the end of December; voice commands ready by the end of February; complete robot by late March; fair demonstration and documentation in April 2027 (Section 6).
+Plan going forward: CDR in November 2026; Local AI ready by the end of December; voice commands ready by the end of February; complete robot by late March; fair demonstration and documentation in April 2027 (Section 7).
 
 Artifacts available from the CDR: Conversation AI and Movement Planning state machines (Section 6.1), development timeline (Section 11), ROS 2 topic listing, Sport Client code sample and campus map. Recommended by the guide, still to produce: system context diagram, component architecture diagram, data flow diagram, sequence diagrams, class and module diagrams, bill of materials, integration test plan, deployment plan and maintenance procedures.
 
-## 11. Timeline
+## 12. Timeline
 | Function / Workstream | Nov 2026 | Dec 2026 | Jan 2027 | Feb 2027 | Mar 2027 | Apr 2027 |
 |-----------------------|:--------:|:--------:|:--------:|:--------:|:--------:|:--------:|
 | System design & robot setup | 🟩 | 🟩 | | | | |
