@@ -136,13 +136,14 @@ Speech, language and voice processing run on the central command host; audio and
 Visitor memory requires explicit consent. Hostile or off-topic input is limited by restricting the topic range.
 Retention periods and deletion of visitor memory are \\TODO.
 
-Data                       type                	  Source                	        Destination	Purpose
-Audio          	      Robot microphone	          Conversation                    pipeline	Speech recognition
-Text	                 Whisper	                  Intent classification / LLM     Understanding visitor requests
-Campus               information	                Campus database	RAG / LLM    	  Grounded responses
-Sensor data  	      Robot lidar and camera	      ROS 2 / SLAM	                  Localization and mapping
-Navigation data      	SLAM / GPS        	        Navigation subsystem	          Waypoint planning
-Movement commands    	Navigation subsystem	      Sport Client	                  Robot movement
+| Data Type | Source | Destination | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Audio** | Robot microphone | Conversation pipeline | Speech recognition |
+| **Text** | Whisper | Intent classification / LLM | Understanding visitor requests |
+| **Campus information** | Campus database | RAG / LLM | Grounded responses |
+| **Sensor data** | Robot lidar and camera | ROS 2 / SLAM | Localization and mapping |
+| **Navigation data** | SLAM / GPS | Navigation subsystem | Waypoint planning |
+| **Movement commands** | Navigation subsystem | Sport Client | Robot movement |
 
 ## 6. Technical Implementation
 Subsystem	                  Technology	          Implementation
