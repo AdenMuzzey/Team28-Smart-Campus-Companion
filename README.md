@@ -18,6 +18,8 @@ The Smart Campus Companion is a legged robot, built on a [Unitree Go2 Pro][docs]
 ### 1.2 Users and Stakeholders
 Our users for this project will be a combination of the tour guides and visitors. 
 
+The department is highly invested in the success of this project. 
+
 ### 1.3 Key constraints
 • Failure must be handled gracefully and any use of the e-stop must immediately halt movement.
 
@@ -67,36 +69,46 @@ The robot works among pedestrians, including travel between buildings, so it mus
 The dog will continue getting security updates from unitree and regular cleaning after excursions will keep the robot working well. The tech stack is (mostly) open source. Since the remote server will be run on the campus servers, it will require no upkeep from users. Information about the campus can be updated with a web crawler looking at the school website.
 
 ## 3. Design Decisions
-Decision 1: Unitree Go2 Pro as the robot platform
-Consideration	Evaluation
-Alternatives	Custom quadruped, wheeled platform, Unitree Go2 Pro
-Selection criteria	Availability, development time, existing software support
-Decision	Unitree Go2 Pro
-Rationale	Provides an existing locomotion platform and sensing capabilities, reducing the need to develop low-level robotics systems
-Trade-offs	Reliance on proprietary interfaces and limitations of the provided movement API
 
-Decision 2: Local language model using Ollama
-Consideration	Evaluation
-Alternatives	Cloud-hosted LLM, local LLM, rule-based conversation
-Selection criteria	Privacy, internet dependency, cost, performance
-Decision	Ollama running Llama 3.2 3B
-Rationale	Enables locally hosted conversational AI without depending on external LLM services
-Trade-offs	Requires sufficient computational resources and may have lower response quality than larger models
+### Decision 1: Unitree Go2 Pro as the Robot Platform
 
-Decision 3: ROS 2 for robot communication
-Consideration	Evaluation
-Alternatives	Custom communication system, direct SDK integration, ROS 2
-Selection criteria	Modularity, compatibility, development support
-Decision	ROS 2
-Rationale	Provides standardized communication between sensors, localization, and navigation
-Trade-offs	Introduces additional configuration and integration complexity
+| Consideration | Evaluation |
+|---|---|
+| **Alternatives** | Custom quadruped, wheeled platform, Unitree Go2 Pro |
+| **Selection Criteria** | Availability, development time, existing software support |
+| **Decision** | Unitree Go2 Pro |
+| **Rationale** | Provides an existing locomotion platform and integrated sensing capabilities, reducing the need to develop low-level robotics systems from scratch. |
+| **Trade-offs** | Reliance on proprietary interfaces and limitations of the provided movement API. |
 
-Decision 4: Utilizing Waypoints instead of Side Follow System
-Consideration	Evaluation
-Selection criteria	Modularity, compatibility, Availability
-Decision	Waypoints
-Rationale	Allows far greater control over movement and intentional navigation
-Trade-offs	Requires personal development and time investment
+### Decision 2: Local Language Model Using Ollama
+
+| Consideration | Evaluation |
+|---|---|
+| **Alternatives** | Cloud-hosted LLM, locally hosted LLM, rule-based conversation |
+| **Selection Criteria** | Privacy, internet dependency, cost, performance |
+| **Decision** | Ollama running Llama 3.2 3B |
+| **Rationale** | Enables locally hosted conversational AI without depending on external LLM services, improving privacy and reducing reliance on internet connectivity. |
+| **Trade-offs** | Requires sufficient computational resources and may provide lower response quality than larger models. |
+
+### Decision 3: ROS 2 for Robot Communication
+
+| Consideration | Evaluation |
+|---|---|
+| **Alternatives** | Custom communication system, direct SDK integration, ROS 2 |
+| **Selection Criteria** | Modularity, compatibility, development support |
+| **Decision** | ROS 2 |
+| **Rationale** | Provides a standardized communication framework between sensors, localization, and navigation components, supporting a modular system architecture. |
+| **Trade-offs** | Introduces additional configuration requirements and integration complexity. |
+
+### Decision 4: Waypoint Navigation Instead of Side-Following
+
+| Consideration | Evaluation |
+|---|---|
+| **Alternatives** | Side-following system, waypoint-based navigation |
+| **Selection Criteria** | Modularity, compatibility, availability |
+| **Decision** | Waypoint-based navigation |
+| **Rationale** | Provides greater control over robot movement and enables more intentional, predictable navigation between predefined locations. |
+| **Trade-offs** | Requires additional development effort and time to implement and maintain the waypoint navigation system. |
 
 ## 4. Component Design
 ### 4.1 Robot platform and motion interface
@@ -181,23 +193,59 @@ The table below lists the same transitions.
 • Weak connectivity: a Wi-Fi extension is being considered.
 
 ## 8. Verification and Validation
-Conversation:
-Survey with 1–10 ratings for accuracy and knowledge, conversational quality, and personality and tone.
 
-Local Movement:
-Place a grid of waypoints in a 20 ft by 20 ft square and move to all of them
-Ability to place and move to specific waypoints
-Campus Wide Movement:
-Move between 5 different buildings using GPS coordinates
-At least 5 different campus locations
+### 8.1. Conversation Testing
 
-Safety:
-Bench checks starting early; integrated validation in March
-Obstacle and pedestrian avoidance, manual override and emergency stops work
+**Testing Method:**  
+Conduct a survey using a 1–10 rating scale to evaluate the robot's conversational capabilities.
 
-Final validation:
-Full visitor interaction and tours to 5–10 predefined destinations
-Complete robot by late March
+**Evaluation Criteria:**
+- Accuracy and knowledge
+- Conversational quality
+- Personality and tone
+
+### 8.2. Local Movement Testing
+
+**Testing Method:**  
+Create a grid of waypoints within a 20 ft × 20 ft square and command the robot to navigate to each waypoint.
+
+**Evaluation Criteria:**
+- Ability to define specific waypoints.
+- Ability to navigate to each designated waypoint.
+- Consistency and accuracy of waypoint navigation.
+
+### 8.3. Campus-Wide Movement Testing
+
+**Testing Method:**  
+Navigate between five different campus buildings using GPS coordinates.
+
+**Evaluation Criteria:**
+- Ability to navigate to at least five distinct campus locations.
+- Ability to move between buildings using GPS coordinates.
+
+### 8.4. Safety Testing
+
+**Testing Method:**  
+Begin bench testing early in development, followed by integrated system validation in March.
+
+**Evaluation Criteria:**
+- Reliable obstacle avoidance.
+- Reliable pedestrian avoidance.
+- Functional manual override.
+- Functional emergency stop system.
+
+### 8.5. Final Validation
+
+**Testing Method:**  
+Conduct full visitor interactions and demonstrate autonomous tours to 5–10 predefined destinations.
+
+**Evaluation Criteria:**
+- Successful visitor interaction.
+- Ability to complete tours across predefined destinations.
+- Integration of conversational AI, navigation, and safety systems.
+
+**Target Completion:**  
+Complete the robot by late March.
 
 ## 9. Risks and Mitigations
 The use of AI models brings with it many risks, here is a list of some that are notable: 
@@ -230,11 +278,109 @@ Staged failure response, manual override, obstacle avoidance
 Bench checks starting early, integrated validation in March
 
 ## 10. Ideation and Research
-Unitree has an Intelligent Side Follow system, though we will not be using it as it only allows for the robot to follow and not lead. We researched various different ways that we could implement the autonomy with some of the options being outside autonomous programs, custom built AI to handle everything but decided those were outside of our scope or had other issues. When we were doing research a large part was identifying requirements and what the dog actually had to do. We initially went into this intending for the dog to be able to operate tours entirely on its own and then we switched to having it act more as support for human tour guides. We also attached numbers such as being able to navigate to minimum 5 different locations on campus. 
 
-The Go2 Pro includes an onboard jetson orin nano. Our product upgrades the Go2 Pro by creating two new systems a navigation/follow and conversational ai system. Each of these are computationally significant. When ran on this same board it will easily drain the battery, if not overheat the board. Functionally, an off board solution offloading computation power is necessary. The most important part of this project is the safety of the people and robot. Culminating with the decision where onboard the robot will compute the macro and micro navigational adjustments. Offboard our conversational pipeline will handle conversations and vocal adjustments spoken with the robot.
+### Decision 1: Waypoint-Based Navigation Instead of Intelligent Side Follow
 
-For LLM selection there are many choices available openAI, grok, claude, etc.. These models offer high accuracy and a more streamline development. These models, however, do not guarantee privacy of our information. Using these models our information would be sent over the internet for use. If their service goes offline, our entire product (conversational ai portion) is offline. In order to fully own our product we decided to use open source free services (ollama and whisper) that we run locally. Since we are running locally we can guarantee that our product is fully contained within our campus network. This prioritizes user privacy and campus ownership of the product.
+#### Background
+The Unitree Go2 Pro includes an Intelligent Side Follow system, which allows the robot to follow a person. However, this system does not support leading a person or independently navigating between destinations. Since our goal is to have the robot guide visitors rather than simply follow them, we decided not to use this built-in functionality.
+
+#### Alternatives Considered
+We researched several approaches to implementing autonomous navigation, including:
+- Unitree's built-in Intelligent Side Follow system.
+- Third-party autonomous navigation software.
+- Custom-built AI systems responsible for the robot's navigation and decision-making.
+- Waypoint-based navigation using predefined GPS coordinates and locations.
+
+#### Decision
+Implement a custom waypoint-based navigation system using ROS 2.
+
+#### Rationale
+Several alternatives were either outside the scope of the project or presented additional limitations. Waypoint-based navigation provides greater control over the robot's movement and allows it to lead visitors between predefined destinations.
+
+An important part of our initial research involved identifying the project's requirements and determining what the robot actually needed to accomplish. Initially, we intended for the robot to independently conduct entire campus tours. As the project developed, we shifted toward a support role in which the robot assists human tour guides.
+
+This change helped establish measurable requirements, including the ability to navigate to a minimum of five different locations across campus.
+
+#### Trade-offs
+- Requires custom development and integration.
+- Requires additional testing and validation.
+- Does not provide the immediate functionality of an existing follow system.
+
+### Decision 2: Offboard Computing Architecture
+
+#### Background
+The Unitree Go2 Pro includes an onboard NVIDIA Jetson Orin Nano. Our project expands the robot's capabilities by introducing two computationally demanding systems:
+
+1. **Navigation and Follow System:** Responsible for autonomous navigation, waypoint management, and movement.
+2. **Conversational AI System:** Responsible for speech recognition, language processing, and generating spoken responses.
+
+Running both systems entirely on the onboard computer would place significant demands on its computational resources. This could result in excessive battery consumption, reduced performance, and potential thermal limitations.
+
+#### Alternatives Considered
+- Run all processing directly on the onboard Jetson Orin Nano.
+- Offload all processing to an external computer.
+- Distribute processing between the onboard computer and an external computer.
+
+#### Decision
+Implement a distributed computing architecture that separates navigation processing from conversational AI processing.
+
+#### Rationale
+Safety and reliability are the highest priorities of this project. We determined that distributing computational workloads would provide a more reliable architecture while reducing the demands placed on the robot's onboard hardware.
+
+The selected architecture divides responsibilities as follows:
+
+**Onboard Processing:**
+- Macro-level navigation decisions.
+- Micro-level movement adjustments.
+- Direct control of robot movement.
+- Execution of navigation commands.
+
+**Offboard Processing:**
+- Conversational AI pipeline.
+- Speech recognition and transcription.
+- Language model processing.
+- Generation of spoken responses and vocal adjustments.
+
+Keeping navigation and movement processing onboard allows the robot to handle its movement locally, while the external computer manages the computationally intensive conversational pipeline.
+
+#### Trade-offs
+- Requires communication between onboard and offboard systems.
+- Introduces dependence on network connectivity for conversational functionality.
+- Requires additional integration between distributed software components.
+
+### Decision 3: Locally Hosted Open-Source Conversational AI
+
+#### Background
+There are many available large language models and AI services, including OpenAI, Grok, and Claude. These services provide high-quality language processing and can simplify development by providing ready-to-use APIs.
+
+However, relying on externally hosted AI services introduces several limitations. Information must be transmitted over the internet for processing, raising privacy concerns. Additionally, if an external provider experiences an outage or loses connectivity, the conversational component of our product becomes unavailable.
+
+Since this project is intended to operate within a campus environment, maintaining control over user information and system availability is important.
+
+#### Alternatives Considered
+- Cloud-hosted LLM services such as OpenAI, Grok, and Claude.
+- Locally hosted open-source language models.
+- Rule-based conversational systems.
+
+#### Decision
+Use locally hosted open-source AI services, specifically:
+- **Ollama:** For running the language model locally.
+- **Llama 3.2 3B:** As the conversational language model.
+- **Whisper:** For speech recognition and transcription.
+
+#### Rationale
+We decided to use locally hosted services to maintain greater ownership and control over our product.
+
+Running these services locally allows conversational processing to remain within the campus network rather than depending on external AI providers. This prioritizes user privacy, reduces reliance on third-party services, and allows the university to retain greater control over the system.
+
+Additionally, using open-source software avoids the recurring costs associated with some commercial AI services and provides greater flexibility for future development.
+
+#### Trade-offs
+- Smaller locally hosted models may provide lower response quality than larger cloud-based models.
+- Requires sufficient local computational resources.
+- Requires additional setup, configuration, and maintenance.
+- Speech recognition and language processing performance depend on available hardware.
+- External network access is still necessary for communication between the onboard robot and offboard computer.
 
 ## 11. Design History and Artifacts
 Changes from the PDR to the CDR: moved away from the intelligent side-follow system; defined the navigation and control algorithm more precisely; communicated with the robot and ran preliminary tests; completed a successful conversational AI proof of concept.
