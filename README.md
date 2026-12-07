@@ -146,16 +146,17 @@ Retention periods and deletion of visitor memory are \\TODO.
 | **Movement commands** | Navigation subsystem | Sport Client | Robot movement |
 
 ## 6. Technical Implementation
-Subsystem	                  Technology	          Implementation
-Robot hardware	            Unitree Go2 Pro	      Physical robot platform
-Motion control	            Unitree Sport Client	High-level locomotion commands
-Robot communication	        ROS 2	                Sensor and subsystem communication
-Mapping                    	SLAM	                Localization and map generation
-Visualization	              RViz 2	              Map inspection and testing
-Speech recognition	        Whisper	              Audio-to-text
-Language model	            Ollama / Llama 3.2 3B	Conversational processing
-Speech synthesis	          Kokoro	              Text-to-audio
-Pipeline management	        Pipecat	              Conversation pipeline orchestration
+| Subsystem | Technology | Implementation |
+| :--- | :--- | :--- |
+| **Robot hardware** | Unitree Go2 Pro | Physical robot platform |
+| **Motion control** | Unitree Sport Client | High-level locomotion commands |
+| **Robot communication** | ROS 2 | Sensor and subsystem communication |
+| **Mapping** | SLAM | Localization and map generation |
+| **Visualization** | RViz 2 | Map inspection and testing |
+| **Speech recognition** | Whisper | Audio-to-text |
+| **Language model** | Ollama / Llama 3.2 3B | Conversational processing |
+| **Speech synthesis** | Kokoro | Text-to-audio |
+| **Pipeline management** | Pipecat | Conversation pipeline orchestration |
 
 ## 7. Behavioral Aspects
 ### 7.1 Key workflows
