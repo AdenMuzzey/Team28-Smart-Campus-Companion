@@ -1,5 +1,5 @@
 # Team 28 smart campus companion
-**Team: Aden Muzzey, Devon Hamm,Matthew Uttecht**
+**Team: Aden Muzzey, Devon Hamm, Matthew Uttecht**
 
 **Project manager: Eunsil Cho**
 
@@ -31,11 +31,11 @@ The robot works among pedestrians, including travel between buildings, so it mus
 ### 2.1 Major components
 • Unitree Go2 Pro: legged base with top lidar, video and the Sport Client motion interface; carries its own onboard computer and a rear port for wired access
 
-• Pipecat (connecting other systems together)
+• Pipecat (Conversational AI Framework)
 
-• Whisper (speech to text)
+• Whisper (Speech to Text)
 
-• Ollama running Llama 3.2 3B with retrieval-augmented generation (RAG)
+• Ollama running Llama 3.2 3B (LLM)
 
 • Kokoro (text to speech)
 
@@ -64,7 +64,7 @@ The robot works among pedestrians, including travel between buildings, so it mus
 • Layered control: the Sport Client sits above the robot’s own locomotion control, so the team avoids low-level movement.
 
 ### 2.4 Maintainability
-The dog will continue getting security updates from unitree and regular cleaning after excursions will keep the robot working well. The tech stack is (mostly) open source. Since the remote server will be ran on the campus servers, it will require no upkeep from users. Information about the campus can be updated with a web crawler looking at the school website.
+The dog will continue getting security updates from unitree and regular cleaning after excursions will keep the robot working well. The tech stack is (mostly) open source. Since the remote server will be run on the campus servers, it will require no upkeep from users. Information about the campus can be updated with a web crawler looking at the school website.
 
 ## 3. Design Decisions
 //TODO: What alternatives did you consider?
@@ -84,9 +84,9 @@ For software: How do framework/library choices affect maintainability and perfor
 • Dependencies and interfaces: the Unitree SDK Sport Client, which connects to the robot through a named network interface; the ROS 2 topic set; a rear port for wired access.
 
 ### 4.2 Conversation pipeline
-• Responsibility: hold conversations that are multi-turn, contextualized, aware of the visitor’s underlying intent and coherent; hand tour commands to navigation.
+• Responsibility: hold conversations that are multi-turn and contextualized. Handle tour commands translated into major navigational decisions.
 
-• Inputs and outputs: visitor audio in; response audio and tour commands out.
+• Inputs and outputs: visitor audio in; response audio and tour adjustments out.
 
 • Dependencies: Python, Pipecat, Whisper, Ollama with Llama 3.2 3B, Kokoro, the knowledge base, central command hardware and the protected campus network.
 
@@ -128,6 +128,8 @@ The table below lists the same transitions.
 • Visitors stop: the robot waits rather than continuing.
 
 • Obstacles and pedestrians: avoided using Free Avoid and safe stops.
+
+• Sequencing between conversation and navigation: designated priority of action.
 
 • Hostile or off-topic input: limited by restricting the topic range.
 
@@ -187,6 +189,9 @@ Bench checks starting early, integrated validation in March
 //TODO: what you have found and why you are/aren't using it.
 Unitree has an Intelligent Side Follow system, though we will not be using it as it only allows for the robot to follow and not lead. 
 
+The Go2 system has an onboard jetson orin nano that can do computations solely on the robot. This hardware is not suitable for both a navigation and conversational work load. Instead, navigation will be the main process run onboard. For conversational processes, an offboard system will stream audio for computation.
+
+There are a multitude of large language model out there. Many of these "name" brands do not guarantee the safety of information or the consistent usability of our conversational process. In order to own our product we will develop using non-limited tools to create our conversational pattern.
 ## 10. Design History and Artifacts
 Changes from the PDR to the CDR: moved away from the intelligent side-follow system; defined the navigation and control algorithm more precisely; communicated with the robot and ran preliminary tests; completed a successful conversational AI proof of concept.
 
