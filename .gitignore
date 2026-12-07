@@ -1,9 +1,13 @@
 # Dependencies
 node_modules/
-venv/
-.env/
 
-# Environment variables
+# Build output
+build/
+dist/
+out/
+coverage/
+
+# Environment files
 .env
 .env.*
 !.env.example
@@ -20,18 +24,22 @@ build/
 coverage/
 *.pyc
 __pycache__/
+pnpm-debug.log*
 
 # IDE and editor files
 .vscode/
 .idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
 *.swp
-*.swo
 
-# Operating system files
+# OS files
 .DS_Store
 Thumbs.db
 
-# Package manager and tool caches
+# Temporary files
+*.tmp
+*.temp
 .cache/
-.npm/
-.pnpm-store/
