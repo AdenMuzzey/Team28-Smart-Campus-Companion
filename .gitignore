@@ -17,6 +17,13 @@ coverage/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Build and coverage output
+dist/
+build/
+coverage/
+*.pyc
+__pycache__/
 pnpm-debug.log*
 
 # IDE and editor files
