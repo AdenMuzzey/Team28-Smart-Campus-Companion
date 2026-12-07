@@ -1,5 +1,5 @@
 # Team 28 smart campus companion
-**Team: Aden Muzzey, Devon Hamm,Matthew Uttecht**
+**Team: Aden Muzzey, Devon Hamm, Matthew Uttecht**
 
 **Project manager: Eunsil Cho**
 
@@ -31,11 +31,11 @@ The robot works among pedestrians, including travel between buildings, so it mus
 ### 2.1 Major components
 • Unitree Go2 Pro: legged base with top lidar, video and the Sport Client motion interface; carries its own onboard computer and a rear port for wired access
 
-• Pipecat (connecting other systems together)
+• Pipecat (Conversational AI Framework)
 
-• Whisper (speech to text)
+• Whisper (Speech to Text)
 
-• Ollama running Llama 3.2 3B with retrieval-augmented generation (RAG)
+• Ollama running Llama 3.2 3B (LLM)
 
 • Kokoro (text to speech)
 
@@ -64,7 +64,7 @@ The robot works among pedestrians, including travel between buildings, so it mus
 • Layered control: the Sport Client sits above the robot’s own locomotion control, so the team avoids low-level movement.
 
 ### 2.4 Maintainability
-The dog will continue getting security updates from unitree and regular cleaning after excursions will keep the robot working well. The tech stack is (mostly) open source. Since the remote server will be ran on the campus servers, it will require no upkeep from users. Information about the campus can be updated with a web crawler looking at the school website.
+The dog will continue getting security updates from unitree and regular cleaning after excursions will keep the robot working well. The tech stack is (mostly) open source. Since the remote server will be run on the campus servers, it will require no upkeep from users. Information about the campus can be updated with a web crawler looking at the school website.
 
 ## 3. Design Decisions
 Decision 1: Unitree Go2 Pro as the robot platform
@@ -107,9 +107,9 @@ Trade-offs	Requires personal development and time investment
 • Dependencies and interfaces: the Unitree SDK Sport Client, which connects to the robot through a named network interface; the ROS 2 topic set; a rear port for wired access.
 
 ### 4.2 Conversation pipeline
-• Responsibility: hold conversations that are multi-turn, contextualized, aware of the visitor’s underlying intent and coherent; hand tour commands to navigation.
+• Responsibility: hold conversations that are multi-turn and contextualized. Handle tour commands translated into major navigational decisions.
 
-• Inputs and outputs: visitor audio in; response audio and tour commands out.
+• Inputs and outputs: visitor audio in; response audio and tour adjustments out.
 
 • Dependencies: Python, Pipecat, Whisper, Ollama with Llama 3.2 3B, Kokoro, the knowledge base, central command hardware and the protected campus network.
 
@@ -171,6 +171,8 @@ The table below lists the same transitions.
 • Visitors stop: the robot waits rather than continuing.
 
 • Obstacles and pedestrians: avoided using Free Avoid and safe stops.
+
+• Sequencing between conversation and navigation: designated priority of action.
 
 • Hostile or off-topic input: limited by restricting the topic range.
 
