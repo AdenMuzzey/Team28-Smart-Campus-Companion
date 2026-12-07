@@ -132,9 +132,9 @@ Trade-offs	Requires personal development and time investment
 • Status: intended functionality; collision detection and stopping performance are not yet verified.
 
 ## 5. Data Considerations
-Speech, language and voice processing run on the central command host; audio and sensor data move over Pipecat streaming and ROS 2 topics on the protected campus network. Campus data uses a standardized format. Storage size is \\TODO and must cover the knowledge base and recordings. 
+Speech, language and voice processing run on the central command host; audio and sensor data move over Pipecat streaming and ROS 2 topics on the protected campus network. Campus data uses a standardized format. Storage size is 100GB and must cover the knowledge base and recordings. 
 Visitor memory requires explicit consent. Hostile or off-topic input is limited by restricting the topic range.
-Retention periods and deletion of visitor memory are \\TODO.
+Retention periods and deletion of visitor memory are 1 year.
 
 | Data Type | Source | Destination | Purpose |
 | :--- | :--- | :--- | :--- |
@@ -182,8 +182,7 @@ The table below lists the same transitions.
 
 ## 8. Verification and Validation
 Conversation:
-Survey with 1–10 ratings for accuracy and knowledge, conversational quality, and personality and tone; random on-campus sampling
-Satisfactory discourse, strong knowledge base, response quality (pass thresholds \\TODO)
+Survey with 1–10 ratings for accuracy and knowledge, conversational quality, and personality and tone.
 
 Local Movement:
 Place a grid of waypoints in a 20 ft by 20 ft square and move to all of them
